@@ -1,0 +1,10 @@
+# PC trainer requirements
+# Install: pip install -r requirements.txt
+
+torch
+torchvision
+mediapipe
+opencv-python
+pandas
+numpy
+scikit-learn

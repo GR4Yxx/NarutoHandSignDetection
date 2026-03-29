@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naruto Jutsu Detector</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page">
+
+        <!-- 1. Title -->
+        <div class="title-section">
+            <div class="title">Naruto Jutsu Detector</div>
+            <div class="subtitle">Real-time hand sign recognition</div>
+            <div class="device-info">
+                <span>Jetson Orin Nano</span>
+                <span class="divider">•</span>
+                <span>MediaPipe</span>
+                <span class="divider">•</span>
+                <span>PyTorch 94.5%</span>
+                <span class="divider">•</span>
+                <span>Edge AI</span>
+            </div>
+        </div>
+
+        <!-- 2. Middle — flex row -->
+        <div class="middle-section">
+
+            <!-- Left signs -->
+            <div class="sign-column">
+                <div class="sign-grid">
+                    <div class="sign-badge" data-sign="bird">
+                        <img src="/signs/bird.png" alt="Bird">
+                        <span>Bird</span>
+                    </div>
+                    <div class="sign-badge" data-sign="boar">
+                        <img src="/signs/boar.png" alt="Boar">
+                        <span>Boar</span>
+                    </div>
+                    <div class="sign-badge" data-sign="dog">
+                        <img src="/signs/dog.png" alt="Dog">
+                        <span>Dog</span>
+                    </div>
+                    <div class="sign-badge" data-sign="dragon">
+                        <img src="/signs/dragon.png" alt="Dragon">
+                        <span>Dragon</span>
+                    </div>
+                    <div class="sign-badge" data-sign="hare">
+                        <img src="/signs/hare.png" alt="Hare">
+                        <span>Hare</span>
+                    </div>
+                    <div class="sign-badge" data-sign="horse">
+                        <img src="/signs/horse.png" alt="Horse">
+                        <span>Horse</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video -->
+            <div class="video-container">
+                <img id="video-feed" src="{{ stream_url }}" alt="Live Feed">
+                <canvas id="three-canvas"></canvas>
+            </div>
+
+            <!-- Right signs -->
+            <div class="sign-column">
+                <div class="sign-grid">
+                    <div class="sign-badge" data-sign="monkey">
+                        <img src="/signs/monkey.png" alt="Monkey">
+                        <span>Monkey</span>
+                    </div>
+                    <div class="sign-badge" data-sign="ox">
+                        <img src="/signs/ox.png" alt="Ox">
+                        <span>Ox</span>
+                    </div>
+                    <div class="sign-badge" data-sign="ram">
+                        <img src="/signs/ram.png" alt="Ram">
+                        <span>Ram</span>
+                    </div>
+                    <div class="sign-badge" data-sign="rat">
+                        <img src="/signs/rat.png" alt="Rat">
+                        <span>Rat</span>
+                    </div>
+                    <div class="sign-badge" data-sign="snake">
+                        <img src="/signs/snake.png" alt="Snake">
+                        <span>Snake</span>
+                    </div>
+                    <div class="sign-badge" data-sign="tiger">
+                        <img src="/signs/tiger.png" alt="Tiger">
+                        <span>Tiger</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 3. Footer / combos -->
+        <div class="combos-section">
+            <div class="combo-card rasengan-combo" data-jutsu="rasengan">
+                <div class="combo-steps">
+                    <div class="combo-step" data-jutsu="rasengan" data-step="0">
+                        <img src="/signs/boar.png" alt="Boar">
+                        <span>Boar</span>
+                    </div>
+                    <div class="combo-arrow">→</div>
+                    <div class="combo-step" data-jutsu="rasengan" data-step="1">
+                        <img src="/signs/ram.png" alt="Ram">
+                        <span>Ram</span>
+                    </div>
+                </div>
+                <div class="combo-arrow">→</div>
+                <div class="combo-effect">
+                    <div class="combo-effect-name rasengan-text">Rasengan</div>
+                    <div class="combo-effect-desc">Spinning chakra sphere</div>
+                </div>
+            </div>
+            <div class="combo-card chidori-combo" data-jutsu="chidori">
+                <div class="combo-steps">
+                    <div class="combo-step" data-jutsu="chidori" data-step="0">
+                        <img src="/signs/snake.png" alt="Snake">
+                        <span>Snake</span>
+                    </div>
+                    <div class="combo-arrow">→</div>
+                    <div class="combo-step" data-jutsu="chidori" data-step="1">
+                        <img src="/signs/horse.png" alt="Horse">
+                        <span>Horse</span>
+                    </div>
+                </div>
+                <div class="combo-arrow">→</div>
+                <div class="combo-effect">
+                    <div class="combo-effect-name chidori-text">Chidori</div>
+                    <div class="combo-effect-desc">Lightning blade</div>
+                </div>
+            </div>
+            <div class="combo-card fireball-combo" data-jutsu="fireball">
+                <div class="combo-steps">
+                    <div class="combo-step" data-jutsu="fireball" data-step="0">
+                        <img src="/signs/dragon.png" alt="Dragon">
+                        <span>Dragon</span>
+                    </div>
+                    <div class="combo-arrow">→</div>
+                    <div class="combo-step" data-jutsu="fireball" data-step="1">
+                        <img src="/signs/horse.png" alt="Horse">
+                        <span>Horse</span>
+                    </div>
+                    <div class="combo-arrow">→</div>
+                    <div class="combo-step" data-jutsu="fireball" data-step="2">
+                        <img src="/signs/tiger.png" alt="Tiger">
+                        <span>Tiger</span>
+                    </div>
+                </div>
+                <div class="combo-arrow">→</div>
+                <div class="combo-effect">
+                    <div class="combo-effect-name fireball-text">Fireball</div>
+                    <div class="combo-effect-desc">Great fireball jutsu</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+    <script src="/effects/rasengan.js"></script>
+    <script src="/effects/chidori.js"></script>
+    <script src="/effects/fireball.js"></script>
+    <script>
+    const canvas = document.getElementById('three-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000);
+    camera.position.z = 100;
+    const scene = new THREE.Scene();
+
+    function resizeRenderer() {
+        const container = canvas.parentElement;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        camera.left   = -w / 2;
+        camera.right  =  w / 2;
+        camera.top    =  h / 2;
+        camera.bottom = -h / 2;
+        camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resizeRenderer);
+    resizeRenderer();
+
+    function toLocal(nx, ny) {
+        const container = canvas.parentElement;
+        return {
+            x:  (nx - 0.5) * container.clientWidth,
+            y: -(ny - 0.5) * container.clientHeight
+        };
+    }
+
+    const rasengan = new RasenganEffect(scene);
+    const chidori  = new ChidoriEffect(scene);
+    const fireball = new FireballEffect(scene);
+    const badges   = document.querySelectorAll('.sign-badge');
+
+    function highlightSign(sign, effect) {
+        badges.forEach(b => b.classList.remove('active-rasengan', 'active-chidori', 'active-fireball', 'active-default'));
+        if (!sign) return;
+        const badge = document.querySelector(`[data-sign="${sign}"]`);
+        if (!badge) return;
+        badge.classList.add(effect ? `active-${effect}` : 'active-default');
+    }
+
+    let handX = 0, handY = 0, currentEffect = null, handMode = 'none';
+    let rasenganSnap = 0, chidoriSnap = 0, fireballSnap = 0;
+
+    const SEQUENCES = {
+        rasengan: ['boar', 'ram'],
+        chidori:  ['snake', 'horse'],
+        fireball: ['dragon', 'horse', 'tiger'],
+    };
+
+    function updateSequenceUI(seqProgress) {
+        if (!seqProgress) return;
+        for (const [jutsu, progress] of Object.entries(seqProgress)) {
+            const steps = SEQUENCES[jutsu];
+            if (!steps) continue;
+            for (let i = 0; i < steps.length; i++) {
+                const el = document.querySelector(`.combo-step[data-jutsu="${jutsu}"][data-step="${i}"]`);
+                if (!el) continue;
+                el.classList.toggle('step-done', i < progress);
+                el.classList.remove('step-next');
+            }
+        }
+    }
+
+    const comboCards = {
+        rasengan: document.querySelector('.rasengan-combo'),
+        chidori:  document.querySelector('.chidori-combo'),
+        fireball: document.querySelector('.fireball-combo'),
+    };
+
+    function updateJutsuCards(activeEffect) {
+        for (const [jutsu, card] of Object.entries(comboCards)) {
+            card.classList.toggle('jutsu-active', jutsu === activeEffect);
+        }
+    }
+
+    function connectWS() {
+        const ws = new WebSocket(`ws://${location.host}/ws`);
+        ws.onmessage = (e) => {
+            const data = JSON.parse(e.data);
+            const pos  = toLocal(data.x, data.y);
+            handX = pos.x;
+            handY = pos.y;
+            currentEffect = data.effect;
+            handMode = data.hand_mode || 'none';
+            highlightSign(data.sign, data.effect);
+            updateSequenceUI(data.seq_progress);
+            updateJutsuCards(data.effect);
+        };
+        ws.onclose = () => setTimeout(connectWS, 500);
+        ws.onerror = () => ws.close();
+    }
+    connectWS();
+
+    function animate() {
+        requestAnimationFrame(animate);
+        const hasHand = handMode !== 'none';
+        const fadeIn = 0.1;
+        const fadeOut = 0.05;
+        // effect target: 1 if jutsu active, 0 if no hand present OR no active effect
+        const rasenganTarget = (currentEffect === 'rasengan') ? (hasHand ? 1 : 0.8) : 0;
+        const chidoriTarget  = (currentEffect === 'chidori')  ? (hasHand ? 1 : 0.8) : 0;
+        const fireballTarget = (currentEffect === 'fireball') ? (hasHand ? 1 : 0.8) : 0;
+        rasenganSnap += (rasenganTarget - rasenganSnap) * (rasenganTarget > rasenganSnap ? fadeIn : fadeOut);
+        chidoriSnap  += (chidoriTarget  - chidoriSnap)  * (chidoriTarget  > chidoriSnap  ? fadeIn : fadeOut);
+        fireballSnap += (fireballTarget - fireballSnap) * (fireballTarget > fireballSnap ? fadeIn : fadeOut);
+        rasengan.update(handX, handY, rasenganSnap);
+        chidori.update(handX, handY, chidoriSnap);
+        fireball.update(handX, handY, fireballSnap);
+        renderer.render(scene, camera);
+    }
+    animate();
+    </script>
+</body>
+</html>

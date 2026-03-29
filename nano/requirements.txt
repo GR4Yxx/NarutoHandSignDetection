@@ -1,0 +1,13 @@
+# Jetson Nano requirements
+# Install: pip install -r requirements.txt
+#
+# Note: mediapipe-jetson wheel must be installed separately for Jetson hardware.
+# See: https://github.com/nicholasbishop/mediapipe-jetson
+
+flask
+flask-sock
+opencv-python
+torch
+torchvision
+mediapipe
+numpy

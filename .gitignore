@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.env
+.venv
+env/
+venv/
+
+# ML model files (large binaries — store with Git LFS or copy manually)
+*.pth
+*.pkl
+*.task
+*.tflite
+*.blob
+
+# Dataset (large — copy manually or use DVC)
+trainer/dataset/train/
+trainer/landmark_data.csv
+
+# Large assets
+nano/models/background.png
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Claude Code
+.claude/
+
+# Logs / temp
+*.log
+*.tmp
+*.bak
